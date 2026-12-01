@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My player · FINGER DUEL</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1430">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/iz_instinct.png" alt="">IZ INSTINCT</a>
+    <nav>
+      <a class="hide-sm" href="../#games" data-t="nav_games">Games</a>
+      <a href="./" data-t="nav_player">My player</a>
+      <button class="lang" type="button" data-t="lang">עברית</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="footer_rights">© 2026 IZ Instinct</span>
+    <span class="links">
+      <a href="https://izinstinct.github.io/privacy" data-t="privacy">Privacy policy</a>
+      <a href="https://izinstinct.github.io/delete" data-t="delete_account">Delete account</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+"use strict";
+const KEY = "iz_fd_session";
+let player = null;
+let note = { text: "", good: false };
+
+function session() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+function keep(token) { try { if (token) localStorage.setItem(KEY, token); else localStorage.removeItem(KEY); } catch (e) { /* (private mode) */ } }
+
+function draw() {
+  const main = document.getElementById("main");
+  if (player) { main.innerHTML = playerHtml(player); bindPlayer(); return; }
+  if (session() && !note.text) { main.innerHTML = '<div class="signin panel"><p>' + esc(t("loading")) + "</p></div>"; return; }
+  main.innerHTML =
+    '<div class="signin panel">' +
+    '<img src="../assets/img/fingerduel_icon.png" alt="" width="96" height="96" style="margin:0 auto 12px;border-radius:22px">' +
+    "<h1>" + esc(t("si_title")) + "</h1><p>" + esc(t("si_lead")) + "</p>" +
+    '<ol class="steps"><li><b>1</b><span>' + esc(t("si_step1")) + "</span></li><li><b>2</b><span>" + esc(t("si_step2")) +
+    "</span></li><li><b>3</b><span>" + esc(t("si_step3")) + "</span></li></ol>" +
+    '<form id="form"><input class="code-in" id="code" maxlength="7" autocomplete="one-time-code" inputmode="text" spellcheck="false" placeholder="ABC-DEF">' +
+    '<p><button class="btn gold" id="go" type="submit">' + esc(t("si_button")) + "</button></p></form>" +
+    '<p class="note ' + (note.good ? "good" : "bad") + '">' + esc(note.text) + "</p>" +
+    '<p style="margin-top:22px;color:var(--muted)">' + esc(t("get_game")) + ' <a data-play href="#">' + esc(t("get_it")) + "</a></p></div>";
+  applyWords(main);
+  const form = document.getElementById("form");
+  form.addEventListener("submit", (event) => { event.preventDefault(); signIn(document.getElementById("code").value); });
+}
+
+async function signIn(code) {
+  const clean = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (clean.length !== 6) { note = { text: t("si_bad"), good: false }; draw(); return; }
+  const button = document.getElementById("go");
+  if (button) { button.disabled = true; button.textContent = t("si_wait"); }
+  let got = {};
+  try { got = await ask("login", { code: clean }); } catch (e) { got = { ok: false, err: "net" }; }
+  if (got.ok) {
+    keep(got.t);
+    player = got.player;
+    note = { text: "", good: true };
+    history.replaceState(null, "", location.pathname);
+  } else {
+    note = { text: t(got.err === "too_fast" ? "si_fast" : got.err === "net" ? "si_net" : "si_bad"), good: false };
+  }
+  draw();
+}
+
+async function refresh() {
+  const token = session();
+  if (!token) return;
+  let got = {};
+  try { got = await ask("me", { t: token }); } catch (e) { got = { ok: false, err: "net" }; }
+  if (got.ok) { player = got.player; } else if (got.err === "signed_out") { keep(""); note = { text: "", good: false }; }
+  else { note = { text: t("si_net"), good: false }; }
+  draw();
+}
+
+async function signOut() {
+  const token = session();
+  keep("");
+  player = null;
+  note = { text: "", good: false };
+  draw();
+  try { await ask("logout", { t: token }); } catch (e) { /* (the session ends there by itself) */ }
+}
+
+function stat(key, value, gold) {
+  return '<div class="stat' + (gold ? " gold" : "") + '"><div class="k">' + esc(t(key)) + '</div><div class="v">' + esc(value) + "</div></div>";
+}
+function row(key, value) { return "<div><span>" + esc(t(key)) + "</span><span>" + value + "</span></div>"; }
+
+const BADGE_COLORS = ["#e8424f", "#f0a020", "#3c8cff", "#2fbf71", "#9b5cff", "#ff6fa8", "#16b8c8", "#ff8a3a", "#6c7bff", "#c0c43a", "#e8424f", "#3c8cff"];
+
+function playerHtml(p) {
+  const head =
+    '<div class="me-head">' + flagHtml(p.flag) + "<div>" +
+    '<h1 class="me-name">' + esc(p.name || "?") + "</h1>" +
+    '<div class="me-line"><span>' + esc(t("lvl")) + " " + esc(p.level) + "</span><span>•</span><span>" + esc(t("rank")) + " " + esc(p.rank) + "</span>" +
+    (p.vip ? '<span class="vip">VIP</span>' : "") + "</div></div>" +
+    '<button class="btn navy small out" id="out" type="button">' + esc(t("sign_out")) + "</button></div>";
+  const stats = '<div class="stats">' + stat("trophies", "🏆 " + num(p.trophies), true) + stat("crowns", "👑 " + num(p.crowns), true) +
+    stat("place", p.place ? t("place_n").replace("%s", num(p.place)) : t("no_place")) + stat("bosses", "💀 " + num(p.bosses)) +
+    stat("coins", "🪙 " + num(p.coins)) + stat("gems", "💎 " + num(p.gems)) + stat("wins", num(p.wins)) + stat("kos", num(p.kos)) + "</div>";
+  const record = '<div class="panel box"><h3>' + esc(t("record")) + '</h3><div class="rows">' +
+    row("matches", esc(num(p.matches))) + row("wins", esc(num(p.wins))) + row("losses", esc(num(p.losses))) + row("draws", esc(num(p.draws))) +
+    row("best_streak", esc(num(p.best_streak))) + row("finishers", esc(num(p.finishers))) + row("best_trophies", esc(num(p.best_trophies))) +
+    row("friends", esc(num(p.friends))) + row("friend_code", '<span class="friend-code">' + esc(p.code || "") + "</span>") + "</div></div>";
+  let clan = '<div class="panel box"><h3>' + esc(t("clan")) + "</h3>";
+  if (p.clan) {
+    const c = p.clan;
+    const colour = BADGE_COLORS[Math.abs(Number(c.badge) || 0) % BADGE_COLORS.length];
+    clan += '<p style="font-size:24px;font-weight:700;margin:0 0 10px"><span class="clan-badge" style="background:' + colour + '">' +
+      esc((c.name || "?").slice(0, 1).toUpperCase()) + "</span>" + esc(c.name) + "</p>" + '<div class="rows">' +
+      row("clan_role", esc(t(c.role || "member"))) + row("clan_members", esc(num(c.members)) + "/30") +
+      row("clan_war", c.war_place ? esc(t("place_n").replace("%s", num(c.war_place))) + " · " + esc(num(c.war_points)) : esc(t("no_place"))) +
+      row("clan_mine", esc(num(c.my_points))) + "</div>";
+  } else {
+    clan += '<p style="color:var(--muted)">' + esc(t("no_clan")) + "</p>";
+  }
+  clan += "</div>";
+  return '<div class="me panel">' + head + stats + '<div class="two">' + record + clan + "</div></div>";
+}
+
+function bindPlayer() {
+  const out = document.getElementById("out");
+  if (out) out.addEventListener("click", signOut);
+}
+
+window.onLang = draw;
+document.addEventListener("DOMContentLoaded", () => {
+  const given = new URLSearchParams(location.search).get("code");
+  if (given && !session()) { draw(); signIn(given); return; }
+  draw();
+  refresh();
+});
+</script>
+</body>
+</html>
