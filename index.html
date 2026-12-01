@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZ Instinct · FINGER DUEL</title>
+<meta name="description" content="FINGER DUEL by IZ Instinct: a fighting game you play with your fingers. Real players, bosses, clans and clan wars.">
+<meta property="og:title" content="FINGER DUEL by IZ Instinct">
+<meta property="og:description" content="A fighting game you play with your fingers. Fight real players, beat the bosses, build your clan.">
+<meta property="og:image" content="https://izinstinct.com/assets/img/feature.jpg">
+<meta property="og:url" content="https://izinstinct.com/">
+<meta name="theme-color" content="#0d1430">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/iz_instinct.png" alt="">IZ INSTINCT</a>
+    <nav>
+      <a class="hide-sm" href="#games" data-t="nav_games">Games</a>
+      <a href="player/" data-t="nav_player">My player</a>
+      <button class="lang" type="button" data-t="lang">עברית</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="games">
+    <div class="art"></div>
+    <div class="wrap">
+      <div>
+        <div class="badge-row"><span class="chip" data-t="hero_chip1">Free on Google Play</span><span class="chip" data-t="hero_chip2">Online fights</span></div>
+        <h1 data-th="hero_title">FINGER <span>DUEL</span></h1>
+        <p class="lead" data-t="hero_lead">A fighting game you play with your fingers.</p>
+        <div class="actions">
+          <a class="btn gold" data-play href="#" rel="noopener"><span>▶</span><span data-t="get_it">Get it on Google Play</span></a>
+          <a class="btn navy" href="player/" data-t="my_player">My player</a>
+        </div>
+      </div>
+      <div class="shot"><img src="assets/img/s6_home.jpg" alt="FINGER DUEL" width="1280" height="720"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="feat_title">What's inside</h2>
+      <p class="sub" data-t="feat_sub"></p>
+      <div class="grid">
+        <div class="card"><div class="icon">👑</div><h3 data-t="f1_t"></h3><p data-t="f1_p"></p></div>
+        <div class="card"><div class="icon">🤝</div><h3 data-t="f2_t"></h3><p data-t="f2_p"></p></div>
+        <div class="card"><div class="icon">🛡️</div><h3 data-t="f3_t"></h3><p data-t="f3_p"></p></div>
+        <div class="card"><div class="icon">💀</div><h3 data-t="f4_t"></h3><p data-t="f4_p"></p></div>
+        <div class="card"><div class="icon">🔥</div><h3 data-t="f5_t"></h3><p data-t="f5_p"></p></div>
+        <div class="card"><div class="icon">🥊</div><h3 data-t="f6_t"></h3><p data-t="f6_p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="shots_title">From the game</h2>
+      <div class="shots">
+        <img src="assets/img/s6_home.jpg" alt="" loading="lazy" width="1280" height="720">
+        <img src="assets/img/s7_attacks.jpg" alt="" loading="lazy" width="1280" height="720">
+        <img src="assets/img/s8_party.jpg" alt="" loading="lazy" width="1280" height="720">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-t="top_title">Best players</h2>
+      <p class="sub" data-t="top_sub"></p>
+      <ol class="leaders" id="leaders"></ol>
+    </div>
+  </section>
+
+  <div class="cta wrap">
+    <h2 data-t="cta_title">Ready for a fight?</h2>
+    <p><a class="btn gold" data-play href="#" rel="noopener"><span>▶</span><span data-t="get_it">Get it on Google Play</span></a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="footer_rights">© 2026 IZ Instinct</span>
+    <span class="links">
+      <a href="https://izinstinct.github.io/privacy" data-t="privacy">Privacy policy</a>
+      <a href="https://izinstinct.github.io/delete" data-t="delete_account">Delete account</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+"use strict";
+let topList = null;
+function drawLeaders() {
+  const box = document.getElementById("leaders");
+  if (!topList || !topList.length) {
+    box.innerHTML = '<li class="empty" style="display:block">' + esc(t("top_empty")) + "</li>";
+    return;
+  }
+  box.innerHTML = topList.slice(0, 10).map((p) =>
+    "<li><span class=\"place\">#" + esc(p.place) + "</span><span class=\"who\">" + esc(countryFlag((p.flag || {}).country)) + " " + esc(p.name || "?") +
+    "</span><span class=\"lvl\">" + esc(t("lvl")) + " " + esc(p.level) + "</span><span class=\"tro\">🏆 " + esc(num(p.trophies)) + "</span></li>").join("");
+}
+window.onLang = drawLeaders;
+ask("top", {}).then((got) => { topList = got && got.ok ? got.list : []; drawLeaders(); }).catch(() => { topList = []; drawLeaders(); });
+</script>
+</body>
+</html>
