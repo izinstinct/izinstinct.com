@@ -33,6 +33,7 @@
         <div class="badge-row"><span class="chip" data-t="hero_chip1">Free on Google Play</span><span class="chip" data-t="hero_chip2">Online fights</span></div>
         <h1 data-th="hero_title">FINGER <span>DUEL</span></h1>
         <p class="lead" data-t="hero_lead">A fighting game you play with your fingers.</p>
+        <div class="event" id="event"><div class="ev-icon" id="ev-icon">🪙</div><div><div class="ev-k" id="ev-k"></div><div class="ev-t" id="ev-t"></div><div class="ev-p" id="ev-p"></div></div></div>
         <div class="actions">
           <a class="btn gold" data-play href="#" rel="noopener"><span>▶</span><span data-t="get_it">Get it on Google Play</span></a>
           <a class="btn navy" href="player/" data-t="my_player">My player</a>
@@ -76,6 +77,15 @@
     </div>
   </section>
 
+  <section>
+    <div class="wrap">
+      <h2 data-t="clans_title">Clan war</h2>
+      <p class="sub" data-t="clans_sub"></p>
+      <ol class="leaders clans" id="clans"></ol>
+      <p class="clans-ends" id="clans-ends"></p>
+    </div>
+  </section>
+
   <div class="cta wrap">
     <h2 data-t="cta_title">Ready for a fight?</h2>
     <p><a class="btn gold" data-play href="#" rel="noopener"><span>▶</span><span data-t="get_it">Get it on Google Play</span></a></p>
@@ -106,8 +116,58 @@ function drawLeaders() {
     "<li><span class=\"place\">#" + esc(p.place) + "</span><span class=\"who\">" + esc(countryFlag((p.flag || {}).country)) + " " + esc(p.name || "?") +
     "</span><span class=\"lvl\">" + esc(t("lvl")) + " " + esc(p.level) + "</span><span class=\"tro\">🏆 " + esc(num(p.trophies)) + "</span></li>").join("");
 }
-window.onLang = drawLeaders;
-ask("top", {}).then((got) => { topList = got && got.ok ? got.list : []; drawLeaders(); }).catch(() => { topList = []; drawLeaders(); });
+let clanWar = null;
+let weekendEvent = null;
+let heardAt = Date.now();
+function left(seconds) {
+  return Math.max(0, Number(seconds || 0) - Math.floor((Date.now() - heardAt) / 1000));
+}
+function drawClans() {
+  const box = document.getElementById("clans");
+  const list = clanWar && clanWar.list ? clanWar.list : [];
+  if (!list.length) {
+    box.innerHTML = '<li class="empty" style="display:block">' + esc(t("clans_empty")) + "</li>";
+  } else {
+    box.innerHTML = list.slice(0, 10).map((c) =>
+      "<li><span class=\"place\">#" + esc(c.place) + "</span><span class=\"who\">🛡️ " + esc(c.name || "?") +
+      "</span><span class=\"lvl\"></span><span class=\"tro\">⚔️ " + esc(num(c.points)) + " " + esc(t("points")) + "</span></li>").join("");
+  }
+  document.getElementById("clans-ends").textContent = clanWar && clanWar.ends ? t("clans_ends").replace("%s", duration(left(clanWar.ends))) : "";
+}
+function drawEvent() {
+  const box = document.getElementById("event");
+  const ev = weekendEvent;
+  if (!ev || !ev.e || (ev.e.kind !== "coins" && ev.e.kind !== "xp")) {
+    box.classList.remove("on");
+    return;
+  }
+  const kind = ev.e.kind;
+  // (the next one: its "left" counts to its end; until it starts is that less its length)
+  const until = ev.running ? left(ev.e.left) : Math.max(0, left(ev.e.left) - (Number(ev.e.ends) - Number(ev.e.starts)));
+  if (ev.running ? until <= 0 : until > 24 * 3600) {
+    box.classList.remove("on");
+    return;
+  }
+  document.getElementById("ev-icon").textContent = kind === "xp" ? "⭐" : "🪙";
+  document.getElementById("ev-k").textContent = t(ev.running ? "ev_now" : "ev_soon");
+  document.getElementById("ev-t").textContent = t(kind === "xp" ? "ev_xp" : "ev_coins");
+  document.getElementById("ev-p").textContent = t(kind === "xp" ? "ev_xp_p" : "ev_coins_p") + " " + t(ev.running ? "ev_ends" : "ev_starts").replace("%s", duration(until));
+  box.classList.add("on");
+}
+function drawAll() {
+  drawLeaders();
+  drawClans();
+  drawEvent();
+}
+window.onLang = drawAll;
+ask("top", {}).then((got) => {
+  heardAt = Date.now();
+  topList = got && got.ok ? got.list : [];
+  clanWar = got && got.ok ? got.clans : null;
+  weekendEvent = got && got.ok && got.event ? { running: true, e: got.event } : (got && got.ok && got.next ? { running: false, e: got.next } : null);
+  drawAll();
+}).catch(() => { topList = []; drawAll(); });
+setInterval(() => { drawClans(); drawEvent(); }, 30000);
 </script>
 </body>
 </html>
