@@ -34,6 +34,13 @@ const WORDS = {
     clan_role: "Role", clan_members: "Members", clan_war: "This week's war", clan_mine: "Your war points",
     leader: "Leader", elder: "Elder", member: "Member", place_n: "#%s", no_place: "—",
     get_game: "Don't have the game yet?",
+    // the weekend events and the clan war (api.izinstinct.com/api/top)
+    ev_coins: "DOUBLE COINS", ev_xp: "DOUBLE XP", ev_now: "Now in the game", ev_soon: "Coming",
+    ev_coins_p: "Every fight pays its coins twice.", ev_xp_p: "Every fight gives its XP twice.",
+    ev_ends: "Ends in %s", ev_starts: "Starts in %s",
+    clans_title: "Clan war", clans_sub: "This week's best clans, live from the game.", clans_empty: "No clan has war points yet this week.",
+    clans_ends: "This week's war ends in %s", points: "points",
+    d: "d", h: "h", m: "min",
   },
   he: {
     nav_games: "משחקים", nav_player: "השחקן שלי", lang: "English",
@@ -64,6 +71,12 @@ const WORDS = {
     clan_role: "תפקיד", clan_members: "חברים", clan_war: "המלחמה השבוע", clan_mine: "הנקודות שלך במלחמה",
     leader: "מנהיג", elder: "סגן", member: "חבר", place_n: "מקום %s", no_place: "—",
     get_game: "עוד אין לך את המשחק?",
+    ev_coins: "מטבעות כפולים", ev_xp: "XP כפול", ev_now: "עכשיו במשחק", ev_soon: "בקרוב",
+    ev_coins_p: "כל קרב נותן פי 2 מטבעות.", ev_xp_p: "כל קרב נותן פי 2 XP.",
+    ev_ends: "נגמר בעוד %s", ev_starts: "מתחיל בעוד %s",
+    clans_title: "מלחמת הקלאנים", clans_sub: "הקלאנים הטובים של השבוע, ישר מהמשחק.", clans_empty: "עוד אין לאף קלאן נקודות מלחמה השבוע.",
+    clans_ends: "המלחמה של השבוע נגמרת בעוד %s", points: "נקודות",
+    d: " י׳", h: " ש׳", m: " דק׳",
   },
 };
 
@@ -100,6 +113,15 @@ async function ask(what, payload) {
   try { body = await answer.json(); } catch (e) { body = {}; }
   if (answer.status === 429) body = { ok: false, err: "too_fast" };
   return body;
+}
+
+// A time in words: "1d 4h", "5h 12min", "40min".
+function duration(seconds) {
+  const s = Math.max(60, Math.floor(Number(seconds) || 0));
+  const days = Math.floor(s / 86400), hours = Math.floor((s % 86400) / 3600), mins = Math.floor((s % 3600) / 60);
+  if (days > 0) return days + t("d") + " " + hours + t("h");
+  if (hours > 0) return hours + t("h") + " " + mins + t("m");
+  return mins + t("m");
 }
 
 function esc(text) {

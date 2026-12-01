@@ -163,3 +163,15 @@ html[dir="rtl"] .me-name { font-family: "Rubik", sans-serif; font-weight: 700; }
   .stat .v { font-size: 24px; }
   .stat .k { font-size: 12px; }
 }
+
+/* the weekend event (api/top "event" / "next") */
+.event { display: none; align-items: center; gap: 14px; margin: 0 0 22px; padding: 12px 16px; border-radius: 16px; max-width: 520px;
+  background: linear-gradient(180deg, rgba(255, 211, 77, 0.18), rgba(246, 169, 13, 0.10)); border: 1px solid rgba(255, 211, 77, 0.45); }
+.event.on { display: flex; }
+.event .ev-icon { font-size: 30px; line-height: 1; }
+.event .ev-k { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.event .ev-t { color: var(--gold); font-weight: 700; font-size: 20px; }
+.event .ev-p { color: #dfe4ff; font-size: 15px; }
+/* the clan war (api/top "clans") */
+.clans .tro { white-space: nowrap; }
+.clans-ends { color: var(--muted); margin: 10px 0 0; font-size: 15px; }
