@@ -7,14 +7,15 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d1430">
 <link rel="icon" href="../favicon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=210">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/img/iz_instinct.png" alt="">IZ INSTINCT</a>
+    <a class="brand" href="../" aria-label="IZ Instinct"><img src="../assets/img/iz_logo.png" alt="IZ Instinct" width="261" height="200"></a>
     <nav>
-      <a class="hide-sm" href="../#games" data-t="nav_games">Games</a>
+      <a class="hide-sm" href="../" data-t="nav_games">Games</a>
       <a href="./" data-t="nav_player">My player</a>
       <button class="lang" type="button" data-t="lang">עברית</button>
     </nav>
@@ -33,7 +34,7 @@
   </div>
 </footer>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=210"></script>
 <script>
 "use strict";
 const KEY = "iz_fd_session";
@@ -49,7 +50,7 @@ function draw() {
   if (session() && !note.text) { main.innerHTML = '<div class="signin panel"><p>' + esc(t("loading")) + "</p></div>"; return; }
   main.innerHTML =
     '<div class="signin panel">' +
-    '<img src="../assets/img/fingerduel_icon.png" alt="" width="96" height="96" style="margin:0 auto 12px;border-radius:22px">' +
+    '<img src="../assets/img/fd_icon.jpg" alt="" width="96" height="96" style="margin:0 auto 12px;border-radius:22px">' +
     "<h1>" + esc(t("si_title")) + "</h1><p>" + esc(t("si_lead")) + "</p>" +
     '<ol class="steps"><li><b>1</b><span>' + esc(t("si_step1")) + "</span></li><li><b>2</b><span>" + esc(t("si_step2")) +
     "</span></li><li><b>3</b><span>" + esc(t("si_step3")) + "</span></li></ol>" +
