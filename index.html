@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FINGER DUEL · IZ Instinct</title>
-<meta name="description" content="FINGER DUEL by IZ Instinct: the fighting game you play with your thumbs. 1 vs 1, 2 vs 2, 3 vs 3 and free-for-all against real players, clans, 15 bosses and special attacks.">
+<meta name="description" content="FINGER DUEL by IZ Instinct: the fighting game you play with your thumbs. 1 vs 1, 2 vs 2, 3 vs 3 and free-for-all against real players, clans and clan wars, 15 bosses, special attacks, and boy and girl fighters with hundreds of clothes.">
 <meta property="og:title" content="FINGER DUEL by IZ Instinct">
-<meta property="og:description" content="The fighting game you play with your thumbs. Real players, teams of three, clans and 15 bosses.">
+<meta property="og:description" content="The fighting game you play with your thumbs. Real players, clans, 15 bosses, and a fighter dressed your way.">
 <meta property="og:image" content="https://izinstinct.com/assets/img/og.jpg">
 <meta property="og:url" content="https://izinstinct.com/">
-<meta name="theme-color" content="#0a0f26">
+<meta name="theme-color" content="#070a1c">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/EricaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=210">
+<link rel="preload" href="assets/img/f_king.webp" as="image">
+<link rel="stylesheet" href="assets/site.css?v=230">
 </head>
-<body>
+<body class="home">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="IZ Instinct"><img src="assets/img/iz_logo.png" alt="IZ Instinct" width="261" height="200"></a>
     <nav>
       <a class="hide-sm" href="#modes" data-t="nav_modes">Modes</a>
+      <a class="hide-sm" href="#style" data-t="nav_style">Style</a>
       <a class="hide-sm" href="#gallery" data-t="nav_gallery">Gallery</a>
       <a class="hide-sm" href="#ranking" data-t="nav_ranking">Ranking</a>
       <a href="player/" data-t="nav_player">My player</a>
@@ -30,97 +32,170 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <div class="hero-brand">
-          <img class="app-icon" src="assets/img/fd_icon.jpg" alt="FINGER DUEL" width="320" height="320">
-          <div>
-            <div class="by" data-t="by">by IZ Instinct</div>
-            <h1 class="title">FINGER <span>DUEL</span></h1>
-          </div>
-        </div>
+  <!-- the arena at night: five fighters on a lit ring -->
+  <section class="stage-hero">
+    <div class="sky" aria-hidden="true">
+      <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i>
+      <i class="dust d1"></i><i class="dust d2"></i>
+    </div>
+    <div class="wrap stage-in">
+      <div class="stage-copy">
+        <div class="by"><img src="assets/img/fd_icon.jpg" alt="" width="320" height="320"><span data-t="by">by IZ Instinct</span></div>
+        <h1 class="title"><b>FINGER</b> <span>DUEL</span></h1>
         <p class="lead" data-t="hero_lead">The fighting game you play with your thumbs.</p>
-        <div class="chips">
-          <span class="chip" data-t="chip_free">Free on Google Play</span>
-          <span class="chip" data-t="chip_online">Real players online</span>
-          <span class="chip">1v1 · 2v2 · 3v3</span>
-        </div>
         <div class="actions">
           <a class="btn gold big" data-play href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span data-t="get_it">Get it on Google Play</span></a>
-          <a class="btn glass" href="player/" data-t="my_player">My player</a>
+          <a class="btn glass big" href="player/" data-t="my_player">My player</a>
         </div>
         <div class="event" id="event"><img class="ev-icon" id="ev-icon" src="assets/img/coin.png" alt=""><div><div class="ev-k" id="ev-k"></div><div class="ev-t" id="ev-t"></div><div class="ev-p" id="ev-p"></div></div></div>
       </div>
+      <div class="lineup" aria-hidden="true">
+        <div class="ring"><i></i></div>
+        <img class="f f1" src="assets/img/f_braids.webp" alt="" width="600" height="800">
+        <img class="f f5" src="assets/img/f_pirate.webp" alt="" width="600" height="800">
+        <img class="f f2" src="assets/img/f_wizard.webp" alt="" width="600" height="800">
+        <img class="f f4" src="assets/img/f_unicorn.webp" alt="" width="600" height="800">
+        <img class="f f3" src="assets/img/f_king.webp" alt="" width="600" height="800">
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+  </section>
+
+  <section class="numbers">
+    <div class="wrap nums">
+      <div class="num"><b data-count="4">4</b><span data-t="n_modes">ways to fight</span></div>
+      <div class="num"><b data-count="15">15</b><span data-t="n_bosses">bosses to beat</span></div>
+      <div class="num"><b data-count="8">8</b><span data-t="n_attacks">special attacks</span></div>
+      <div class="num"><b data-count="370" data-plus="1">370+</b><span data-t="n_items">things to wear</span></div>
     </div>
   </section>
 
   <section id="modes">
     <div class="wrap">
-      <h2 data-t="modes_title">Pick your fight</h2>
-      <p class="sub" data-t="modes_sub"></p>
+      <div class="head"><h2 data-t="modes_title">Pick your fight</h2><p class="sub" data-t="modes_sub"></p></div>
       <div class="modes">
         <article class="mode m1"><div class="vs">1<i>VS</i>1</div><h3 data-t="m1_t"></h3><p data-t="m1_p"></p></article>
         <article class="mode m2"><div class="vs">2<i>VS</i>2</div><h3 data-t="m2_t"></h3><p data-t="m2_p"></p></article>
         <article class="mode m3"><div class="vs">3<i>VS</i>3</div><h3 data-t="m3_t"></h3><p data-t="m3_p"></p></article>
-        <article class="mode m4"><div class="vs ffa" data-t="m4_vs">FREE-FOR-ALL</div><h3 data-t="m4_t"></h3><p data-t="m4_p"></p></article>
+        <article class="mode m4"><div class="vs">1<i>VS</i><small>ALL</small></div><h3 data-t="m4_t"></h3><p data-t="m4_p"></p></article>
       </div>
+      <p class="modes-note" data-t="modes_note"></p>
+    </div>
+  </section>
+
+  <section id="style" class="style">
+    <div class="wrap style-in">
+      <div class="style-copy">
+        <span class="kicker" data-t="style_k">New</span>
+        <h2 data-t="style_title">Your fighter. Your style.</h2>
+        <p class="sub" data-t="style_sub"></p>
+        <ul class="counts">
+          <li><b>19</b><span data-t="c_hair">hairstyles</span></li>
+          <li><b>36</b><span data-t="c_hats">hats</span></li>
+          <li><b>28</b><span data-t="c_shirts">shirts</span></li>
+          <li><b>30</b><span data-t="c_pants">pants</span></li>
+          <li><b>22</b><span data-t="c_kits">girls' kits</span></li>
+          <li><b>11</b><span data-t="c_capes">capes and wings</span></li>
+          <li><b>24</b><span data-t="c_faces">faces</span></li>
+          <li><b>10</b><span data-t="c_emotes">victory emotes</span></li>
+        </ul>
+      </div>
+      <div class="dressup">
+        <div class="dress-stage"><i class="spot"></i><i class="floor"></i><img id="dress-big" src="assets/img/look_01.webp" alt="" width="600" height="800"></div>
+        <div class="looks" id="looks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sets">
+    <div class="wrap">
+      <div class="head center"><span class="kicker gold" data-t="sets_k">Crown shop</span><h2 data-t="sets_title">Four sets. Only for winners.</h2><p class="sub" data-t="sets_sub"></p></div>
+      <div class="set-grid">
+        <article class="set s-king"><img src="assets/img/set_king.webp" alt="" width="600" height="800" loading="lazy"><h3 data-t="set_king">King's set</h3></article>
+        <article class="set s-ninja"><img src="assets/img/set_ninja.webp" alt="" width="600" height="800" loading="lazy"><h3 data-t="set_ninja">Ninja set</h3></article>
+        <article class="set s-pirate"><img src="assets/img/set_pirate.webp" alt="" width="600" height="800" loading="lazy"><h3 data-t="set_pirate">Pirate set</h3></article>
+        <article class="set s-wizard"><img src="assets/img/set_wizard.webp" alt="" width="600" height="800" loading="lazy"><h3 data-t="set_wizard">Wizard set</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="powers">
+    <div class="wrap">
+      <article class="power">
+        <figure><img src="assets/img/s2_dragon.jpg" alt="" width="1600" height="900" loading="lazy"></figure>
+        <div><span class="kicker" data-t="p1_k">Special attacks</span><h3 data-t="p1_t"></h3><p data-t="p1_p"></p></div>
+      </article>
+      <article class="power flip">
+        <figure><img src="assets/img/s5_boss_wide.jpg" alt="" width="1440" height="995" loading="lazy"></figure>
+        <div><span class="kicker" data-t="p2_k">Bosses</span><h3 data-t="p2_t"></h3><p data-t="p2_p"></p></div>
+      </article>
+      <article class="power">
+        <figure><img src="assets/img/s3_friends.jpg" alt="" width="1600" height="900" loading="lazy"></figure>
+        <div><span class="kicker" data-t="p3_k">Clans</span><h3 data-t="p3_t"></h3><p data-t="p3_p"></p></div>
+      </article>
     </div>
   </section>
 
   <section id="gallery">
     <div class="wrap">
-      <h2 data-t="shots_title">From the game</h2>
-      <div class="gallery" id="shots">
-        <figure><img src="assets/img/s2_dragon.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_dragon"></figcaption></figure>
-        <figure><img src="assets/img/s4_ffa.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_ffa"></figcaption></figure>
-        <figure><img src="assets/img/s3_friends.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_friends"></figcaption></figure>
-        <figure><img src="assets/img/s5_boss.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_boss"></figcaption></figure>
-        <figure><img src="assets/img/s1_dive.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_dive"></figcaption></figure>
-        <figure><img src="assets/img/s6_home.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_home"></figcaption></figure>
-        <figure><img src="assets/img/s7_attacks.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_attacks"></figcaption></figure>
-        <figure><img src="assets/img/s8_party.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_party"></figcaption></figure>
-      </div>
+      <div class="head"><h2 data-t="shots_title">From the game</h2><p class="sub" data-t="shots_sub"></p></div>
     </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 data-t="feat_title">What's inside</h2>
-      <div class="features">
-        <article class="feature"><img src="assets/img/crown.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f1_t"></h3><p data-t="f1_p"></p></div></article>
-        <article class="feature"><img src="assets/img/clan.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f2_t"></h3><p data-t="f2_p"></p></div></article>
-        <article class="feature"><img src="assets/img/trophy.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f3_t"></h3><p data-t="f3_p"></p></div></article>
-        <article class="feature"><img src="assets/img/dragon.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f4_t"></h3><p data-t="f4_p"></p></div></article>
-        <article class="feature"><img src="assets/img/finger.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f5_t"></h3><p data-t="f5_p"></p></div></article>
-        <article class="feature"><img src="assets/img/pass.png" alt="" width="256" height="256" loading="lazy"><div><h3 data-t="f6_t"></h3><p data-t="f6_p"></p></div></article>
-      </div>
+    <div class="reel" id="shots">
+      <figure><img src="assets/img/s4_ffa.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_ffa"></figcaption></figure>
+      <figure><img src="assets/img/s2_dragon.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_dragon"></figcaption></figure>
+      <figure><img src="assets/img/s1_dive.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_dive"></figcaption></figure>
+      <figure><img src="assets/img/s5_boss.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_boss"></figcaption></figure>
+      <figure><img src="assets/img/s3_friends.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_friends"></figcaption></figure>
+      <figure><img src="assets/img/s7_attacks.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_attacks"></figcaption></figure>
+      <figure><img src="assets/img/s6_home.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_home"></figcaption></figure>
+      <figure><img src="assets/img/s8_party.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption data-t="cap_party"></figcaption></figure>
     </div>
+    <div class="wrap reel-nav"><button class="rn prev" type="button" aria-label="Previous">‹</button><button class="rn next" type="button" aria-label="Next">›</button></div>
   </section>
 
   <section id="ranking">
-    <div class="wrap boards">
-      <div class="board">
-        <div class="board-head"><img src="assets/img/trophy.png" alt="" width="256" height="256"><div><h2 data-t="top_title">Best players</h2><p class="sub" data-t="top_sub"></p></div></div>
-        <ol class="leaders" id="leaders"></ol>
+    <div class="wrap">
+      <div class="head center"><span class="kicker" data-t="live_k">Live from the game</span><h2 data-t="rank_title">Who rules the arena</h2></div>
+      <div class="boards">
+        <div class="board">
+          <div class="board-head"><img src="assets/img/trophy.png" alt="" width="256" height="256"><div><h3 data-t="top_title">Best players</h3><p class="sub" data-t="top_sub"></p></div></div>
+          <ol class="leaders" id="leaders"></ol>
+        </div>
+        <div class="board">
+          <div class="board-head"><img src="assets/img/clan.png" alt="" width="256" height="256"><div><h3 data-t="clans_title">Clan war</h3><p class="sub" data-t="clans_sub"></p></div></div>
+          <ol class="leaders clans" id="clans"></ol>
+          <p class="clans-ends" id="clans-ends"></p>
+        </div>
       </div>
-      <div class="board">
-        <div class="board-head"><img src="assets/img/clan.png" alt="" width="256" height="256"><div><h2 data-t="clans_title">Clan war</h2><p class="sub" data-t="clans_sub"></p></div></div>
-        <ol class="leaders clans" id="clans"></ol>
-        <p class="clans-ends" id="clans-ends"></p>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="wrap">
+      <div class="head center"><h2 data-t="perks_title">Something new every day</h2></div>
+      <div class="perk-grid">
+        <article class="perk"><img src="assets/img/pass.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k1_t"></h3><p data-t="k1_p"></p></article>
+        <article class="perk"><img src="assets/img/coin.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k2_t"></h3><p data-t="k2_p"></p></article>
+        <article class="perk"><img src="assets/img/friends.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k3_t"></h3><p data-t="k3_p"></p></article>
+        <article class="perk"><img src="assets/img/gem.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k4_t"></h3><p data-t="k4_p"></p></article>
+        <article class="perk"><img src="assets/img/fight.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k5_t"></h3><p data-t="k5_p"></p></article>
+        <article class="perk"><img src="assets/img/crown.png" alt="" width="256" height="256" loading="lazy"><h3 data-t="k6_t"></h3><p data-t="k6_p"></p></article>
       </div>
     </div>
   </section>
 
   <section class="cta">
-    <div class="wrap cta-in">
-      <img class="app-icon" src="assets/img/fd_icon.jpg" alt="" width="320" height="320" loading="lazy">
-      <div>
-        <h2 data-t="cta_title">Ready for a fight?</h2>
-        <p data-t="cta_p"></p>
+    <div class="wrap">
+      <div class="cta-in">
+        <img class="cta-f l" src="assets/img/f_braids.webp" alt="" width="600" height="800" loading="lazy">
+        <div class="cta-mid">
+          <img class="app-icon" src="assets/img/fd_icon.jpg" alt="" width="320" height="320" loading="lazy">
+          <h2 data-t="cta_title">Ready for a fight?</h2>
+          <p data-t="cta_p"></p>
+          <a class="btn gold big" data-play href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span data-t="get_it">Get it on Google Play</span></a>
+        </div>
+        <img class="cta-f r" src="assets/img/f_wizard.webp" alt="" width="600" height="800" loading="lazy">
       </div>
-      <a class="btn gold big" data-play href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z"/></svg><span data-t="get_it">Get it on Google Play</span></a>
     </div>
   </section>
 </main>
@@ -130,6 +205,7 @@
     <img src="assets/img/iz_logo.png" alt="IZ Instinct" width="261" height="200" loading="lazy">
     <span data-t="footer_rights">© 2026 IZ Instinct</span>
     <span class="links">
+      <a href="player/" data-t="nav_player">My player</a>
       <a href="https://izinstinct.github.io/privacy" data-t="privacy">Privacy policy</a>
       <a href="https://izinstinct.github.io/delete" data-t="delete_account">Delete account</a>
     </span>
@@ -143,106 +219,7 @@
   <button class="v-next" type="button" aria-label="Next">›</button>
 </div>
 
-<script src="assets/site.js?v=210"></script>
-<script>
-"use strict";
-let topList = null;
-function drawLeaders() {
-  const box = document.getElementById("leaders");
-  if (!topList || !topList.length) {
-    box.innerHTML = '<li class="empty">' + esc(t("top_empty")) + "</li>";
-    return;
-  }
-  box.innerHTML = topList.slice(0, 10).map((p) =>
-    "<li><span class=\"place\">" + esc(p.place) + "</span><span class=\"who\">" + esc(countryFlag((p.flag || {}).country)) + " " + esc(p.name || "?") +
-    "</span><span class=\"lvl\">" + esc(t("lvl")) + " " + esc(p.level) + "</span><span class=\"tro\">🏆 " + esc(num(p.trophies)) + "</span></li>").join("");
-}
-let clanWar = null;
-let weekendEvent = null;
-let heardAt = Date.now();
-function left(seconds) {
-  return Math.max(0, Number(seconds || 0) - Math.floor((Date.now() - heardAt) / 1000));
-}
-function drawClans() {
-  const box = document.getElementById("clans");
-  const list = clanWar && clanWar.list ? clanWar.list : [];
-  if (!list.length) {
-    box.innerHTML = '<li class="empty">' + esc(t("clans_empty")) + "</li>";
-  } else {
-    box.innerHTML = list.slice(0, 10).map((c) =>
-      "<li><span class=\"place\">" + esc(c.place) + "</span><span class=\"who\">🛡️ " + esc(c.name || "?") +
-      "</span><span class=\"lvl\"></span><span class=\"tro\">⚔️ " + esc(num(c.points)) + "</span></li>").join("");
-  }
-  document.getElementById("clans-ends").textContent = clanWar && clanWar.ends ? t("clans_ends").replace("%s", duration(left(clanWar.ends))) : "";
-}
-function drawEvent() {
-  const box = document.getElementById("event");
-  const ev = weekendEvent;
-  if (!ev || !ev.e || (ev.e.kind !== "coins" && ev.e.kind !== "xp")) {
-    box.classList.remove("on");
-    return;
-  }
-  const kind = ev.e.kind;
-  // (the next one: its "left" counts to its end; until it starts is that less its length)
-  const until = ev.running ? left(ev.e.left) : Math.max(0, left(ev.e.left) - (Number(ev.e.ends) - Number(ev.e.starts)));
-  if (ev.running ? until <= 0 : until > 24 * 3600) {
-    box.classList.remove("on");
-    return;
-  }
-  document.getElementById("ev-icon").src = kind === "xp" ? "assets/img/pass.png" : "assets/img/coin.png";
-  document.getElementById("ev-k").textContent = t(ev.running ? "ev_now" : "ev_soon");
-  document.getElementById("ev-t").textContent = t(kind === "xp" ? "ev_xp" : "ev_coins");
-  document.getElementById("ev-p").textContent = t(kind === "xp" ? "ev_xp_p" : "ev_coins_p") + " " + t(ev.running ? "ev_ends" : "ev_starts").replace("%s", duration(until));
-  box.classList.add("on");
-}
-function drawAll() {
-  drawLeaders();
-  drawClans();
-  drawEvent();
-}
-window.onLang = drawAll;
-ask("top", {}).then((got) => {
-  heardAt = Date.now();
-  topList = got && got.ok ? got.list : [];
-  clanWar = got && got.ok ? got.clans : null;
-  weekendEvent = got && got.ok && got.event ? { running: true, e: got.event } : (got && got.ok && got.next ? { running: false, e: got.next } : null);
-  drawAll();
-}).catch(() => { topList = []; drawAll(); });
-setInterval(() => { drawClans(); drawEvent(); }, 30000);
-
-// the gallery: a tap opens the picture big, the arrows (or a swipe) go through them
-(function () {
-  const shots = [...document.querySelectorAll("#shots figure")];
-  const viewer = document.getElementById("viewer");
-  const img = document.getElementById("viewer-img");
-  const cap = document.getElementById("viewer-cap");
-  let at = 0;
-  function show(i) {
-    at = (i + shots.length) % shots.length;
-    img.src = shots[at].querySelector("img").src;
-    cap.textContent = shots[at].querySelector("figcaption").textContent;
-  }
-  shots.forEach((f, i) => f.addEventListener("click", () => { show(i); viewer.hidden = false; document.body.classList.add("viewing"); }));
-  function close() { viewer.hidden = true; document.body.classList.remove("viewing"); }
-  viewer.querySelector(".v-close").addEventListener("click", close);
-  viewer.querySelector(".v-prev").addEventListener("click", (e) => { e.stopPropagation(); show(at - 1); });
-  viewer.querySelector(".v-next").addEventListener("click", (e) => { e.stopPropagation(); show(at + 1); });
-  viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
-  document.addEventListener("keydown", (e) => {
-    if (viewer.hidden) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") show(at + (document.dir === "rtl" ? -1 : 1));
-    if (e.key === "ArrowLeft") show(at + (document.dir === "rtl" ? 1 : -1));
-  });
-  let x0 = null;
-  viewer.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  viewer.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
-    x0 = null;
-  });
-})();
-</script>
+<script src="assets/site.js?v=230"></script>
+<script src="assets/home.js?v=230"></script>
 </body>
 </html>
